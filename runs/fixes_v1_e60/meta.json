@@ -1,0 +1,19 @@
+{
+  "name": "fixes_v1_e60",
+  "epochs": 60,
+  "batch": 16,
+  "lr0": 0.01,
+  "optimizer": "auto",
+  "patience": 30,
+  "workers": 4,
+  "hsv_v": 0.4,
+  "mosaic": 1.0,
+  "mixup": 0.0,
+  "cos_lr": true,
+  "model": "yolo11n.pt",
+  "imgsz": 640,
+  "labels_fp": "fb19e28f162d",
+  "started": 1797308146.4099116,
+  "status": "done",
+  "finished": 1797352179.1003149
+}

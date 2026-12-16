@@ -1,0 +1,19 @@
+{
+  "name": "baseline",
+  "epochs": 30,
+  "batch": 16,
+  "lr0": 0.01,
+  "optimizer": "auto",
+  "patience": 20,
+  "workers": 4,
+  "hsv_v": 0.4,
+  "mosaic": 1.0,
+  "mixup": 0.0,
+  "cos_lr": false,
+  "model": "yolo11n.pt",
+  "imgsz": 640,
+  "labels_fp": "67477bbd177c",
+  "started": 1797277957.4896424,
+  "status": "done",
+  "finished": 1797279498.459059
+}

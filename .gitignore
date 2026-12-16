@@ -1,0 +1,19 @@
+# local environment
+.venv/
+__pycache__/
+*.pyc
+
+# dataset (rebuild with: python -m lowlight.prepare)
+data/*
+!data/edits.jsonl
+
+# background job logs / state
+jobs/
+
+# base checkpoint is downloaded automatically by ultralytics
+yolo11n.pt
+
+# keep best weights only
+runs/**/weights/last.pt
+runs/**/weights/epoch*.pt
+*.cache
