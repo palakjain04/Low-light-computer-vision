@@ -35,6 +35,22 @@ def main() -> None:
     a = ap.parse_args()
 
     from ultralytics import YOLO as Model
+    from ultralytics.engine.trainer import BaseTrainer
+
+    # On Windows a checkpoint file can be briefly locked (e.g. by a virus scanner), which made
+    # torch.save fail with "OSError: [Errno 22]" and killed a run at epoch 42. Retry instead.
+    _save = BaseTrainer.save_model
+
+    def save_with_retry(self, *args, **kw):
+        for attempt in range(5):
+            try:
+                return _save(self, *args, **kw)
+            except OSError as e:
+                print(f"checkpoint save failed ({e}), retry {attempt + 1}/5", flush=True)
+                time.sleep(5)
+        return _save(self, *args, **kw)
+
+    BaseTrainer.save_model = save_with_retry
 
     for split in ("train", "val", "test"):  # labels may have changed since last run
         c = YOLO / "labels" / f"{split}.cache"
