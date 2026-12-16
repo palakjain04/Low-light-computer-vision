@@ -17,3 +17,6 @@ yolo11n.pt
 runs/**/weights/last.pt
 runs/**/weights/epoch*.pt
 *.cache
+
+# editor / assistant settings
+.claude/

@@ -13,49 +13,16 @@ fixes helped.
 ## Architecture
 
 ```mermaid
-flowchart TD
-    subgraph DATA["1 · Data"]
-        ZIP[("ExDark zip<br/>images + metadata.csv")]
-        PREP["prepare.py<br/>convert to YOLO format<br/>EXIF fix, 80/10/10 split"]
-        LBL[("data/yolo<br/>images + label .txt files")]
-        ZIP --> PREP --> LBL
-    end
-
-    subgraph LOOP["2 · Data-centric loop (repeat)"]
-        TRAIN["train.py<br/>YOLOv11n, 640 px, seed"]
-        RUNS[("runs/RUN_NAME<br/>weights, results.csv")]
-        MINE["analyze.py<br/>mine suspect labels:<br/>missing · wrong_class<br/>loose_box · spurious"]
-        REVIEW["Review in UI<br/>contact_sheet.py grid<br/>human accepts or rejects"]
-        EDIT["labels.py<br/>apply_edit → edits.jsonl"]
-        REV[("data/revisions<br/>train label snapshots")]
-        TRAIN --> RUNS --> MINE --> REVIEW --> EDIT --> REV
-        REV -- "retrain on fixed labels" --> TRAIN
-    end
-
-    subgraph EVAL["3 · Measure"]
-        BENCH[("Cleaned val/test<br/>fixed benchmark")]
-        PRED["predict.py<br/>mAP50 per class"]
-        CMP["Compare runs<br/>2 seeds each = noise check"]
-        SUB[/"submission.csv"/]
-        BENCH --> PRED --> CMP
-        PRED --> SUB
-    end
-
-    LBL --> TRAIN
-    RUNS --> PRED
-
-    subgraph UI["Streamlit app (app.py) drives every step"]
-        JOBS["jobs.py<br/>one background job at a time,<br/>live progress + logs"]
-    end
-    JOBS -.-> TRAIN
-    JOBS -.-> MINE
-    JOBS -.-> PRED
+flowchart LR
+    A[Dataset] --> B[Train model]
+    B --> C[Find suspect labels]
+    C --> D[Review and fix labels]
+    D -->|retrain| B
+    B --> E[Evaluate on val/test]
 ```
 
-**In words:** the raw dataset is converted once. Then the loop runs: train a model, let it point at
-labels that look wrong, check those suspects by eye, apply the accepted fixes, snapshot the labels,
-and retrain. Every model is scored on the same cleaned val/test sets, and each setup is trained with
-two random seeds so that a real gain can be told apart from run-to-run noise.
+Train a model, let it point at labels that look wrong, fix the real errors, and retrain. Each model
+is scored on the same val/test sets to see whether the fixes helped.
 
 ## Quick start
 
