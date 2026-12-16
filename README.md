@@ -23,7 +23,7 @@ flowchart TD
 
     subgraph LOOP["2 · Data-centric loop (repeat)"]
         TRAIN["train.py<br/>YOLOv11n, 640 px, seed"]
-        RUNS[("runs/&lt;name&gt;<br/>weights, results.csv")]
+        RUNS[("runs/RUN_NAME<br/>weights, results.csv")]
         MINE["analyze.py<br/>mine suspect labels:<br/>missing · wrong_class<br/>loose_box · spurious"]
         REVIEW["Review in UI<br/>contact_sheet.py grid<br/>human accepts or rejects"]
         EDIT["labels.py<br/>apply_edit → edits.jsonl"]
