@@ -1,4 +1,4 @@
-# 🌙 Low-Light Detection Studio
+# Low-Light Detection Studio
 
 ## The problem
 
@@ -76,12 +76,12 @@ Everything below can be done from the UI. The same steps also run from the comma
 
 | Page | What it does |
 |---|---|
-| 🏠 Overview | split sizes, boxes per class, all runs with their scores |
-| 🏋️ Train | start a run (epochs, batch, lr, optimizer, brightness aug, mosaic, mixup…), live mAP / loss curves |
-| 🔍 Review labels | runs the error-mining analysis; review candidates in a fast **grid** (tick the real errors, the rest are rejected) or one at a time on the full brightened image |
-| 🗂 Revisions | commit the current labels under a descriptive name, restore an earlier revision, edit log |
-| 📊 Evaluate & submit | test/val mAP50, per-class AP, compare runs, download a competition-format `submission.csv` |
-| 🖼 Try it | run any trained model on an uploaded image or browse the test set against ground truth |
+| Overview | split sizes, boxes per class, all runs with their scores |
+| Train | start a run (epochs, batch, lr, optimizer, brightness aug, mosaic, mixup…), live mAP / loss curves |
+| Review labels | runs the error-mining analysis; review candidates in a fast **grid** (tick the real errors, the rest are rejected) or one at a time on the full brightened image |
+| Revisions | commit the current labels under a descriptive name, restore an earlier revision, edit log |
+| Evaluate & submit | test/val mAP50, per-class AP, compare runs, download a competition-format `submission.csv` |
+| Try it | run any trained model on an uploaded image or browse the test set against ground truth |
 
 Only one background job (train / analyze / evaluate) runs at a time; its progress is shown in the sidebar.
 
