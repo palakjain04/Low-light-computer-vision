@@ -291,3 +291,4 @@
 {"t": 1797450189.0787747, "split": "train", "image": "2015_04185", "action": "relabel", "cls": 6, "box": null, "gt_box": [0.7377449870109558, 0.5079659819602966, 0.49019598960876465, 0.8394610285758972], "source": "review-v2 tall Table boxes"}
 {"t": 1797450189.0807755, "split": "train", "image": "2015_04117", "action": "relabel", "cls": 6, "box": null, "gt_box": [0.23125000298023224, 0.653905987739563, 0.19166700541973114, 0.27031201124191284], "source": "review-v2 tall Table boxes"}
 {"t": 1797535283.0606704, "split": "*", "image": "*", "action": "restore", "cls": null, "box": null, "gt_box": null, "source": "20261215-012504_original-labels"}
+{"t": 1797535556.9504855, "split": "*", "image": "*", "action": "restore", "cls": null, "box": null, "gt_box": null, "source": "20261217-011317_fixes-v2"}

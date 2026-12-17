@@ -14,6 +14,7 @@
   "model": "yolo11n.pt",
   "imgsz": 640,
   "labels_fp": "b7c4f3f4e9b4",
-  "started": 1797449992.2360759,
-  "status": "running"
+  "started": 1797535377.0299044,
+  "status": "done",
+  "finished": 1797539784.0211573
 }

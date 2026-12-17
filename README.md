@@ -79,6 +79,22 @@ baseline) and checking each one by eye against the rules above. Copies:
 **train** labels, so the benchmark never changes under you. Every model must be re-scored after any
 benchmark change.
 
+## Results
+
+YOLOv11n, 640 px, 60 epochs. mAP@0.5 on the cleaned val/test benchmark, averaged over 2 seeds
+(seed 0 and seed 1).
+
+| Train labels | Val mAP50 | Test mAP50 |
+|---|---|---|
+| Original ExDark | 0.730 | 0.762 |
+| fixes-v1 (missing + class fixes) | 0.734 | 0.757 |
+| fixes-v2 (v1 + 134 missing boxes + 8 Table relabels) | 0.731 | 0.767 |
+
+Training the same setup with a different seed changes the score by about 0.5 to 1 point. All three label
+versions fall within that range, so the train-label fixes have not yet given a gain that rises above
+seed noise. v2 scores best on test. Cleaning the val/test labels did matter: it raised every model's
+measured score by about 0.8 points.
+
 ## Layout
 
 ```
