@@ -1,0 +1,20 @@
+{
+  "name": "fixes_v2_e60_seed1",
+  "epochs": 60,
+  "batch": 16,
+  "lr0": 0.01,
+  "optimizer": "auto",
+  "patience": 30,
+  "workers": 4,
+  "hsv_v": 0.4,
+  "mosaic": 1.0,
+  "mixup": 0.0,
+  "cos_lr": true,
+  "seed": 1,
+  "model": "yolo11n.pt",
+  "imgsz": 640,
+  "labels_fp": "9ed32b4fd5fa",
+  "started": 1797523587.7271616,
+  "status": "done",
+  "finished": 1797529202.5398848
+}
