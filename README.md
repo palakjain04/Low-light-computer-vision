@@ -39,6 +39,12 @@ Everything below can be done from the UI. The same steps also run from the comma
 .\.venv\Scripts\python -m lowlight.predict --run baseline        # test mAP50 + submission CSV
 ```
 
+## Kaggle notebook
+
+`kaggle/lowlight_solution.ipynb` reproduces the solution on Kaggle: it converts an attached ExDark
+dataset, replays every reviewed fix from `data/edits.jsonl` with `python -m lowlight.replay`, and scores
+the shipped v3 model (or retrains it). Dataset images are not stored in this repository.
+
 ## UI pages
 
 | Page | What it does |

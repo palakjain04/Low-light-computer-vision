@@ -1,6 +1,7 @@
 """Convert the raw ExDark zip into a YOLO dataset with a stratified train/val/test split.
 
 Run: python -m lowlight.prepare [--zip data/raw/ExDark.zip]
+     python -m lowlight.prepare --zip /kaggle/input/exdark   (an unzipped folder works too)
 """
 from __future__ import annotations
 
@@ -10,6 +11,7 @@ import json
 import shutil
 import zipfile
 from collections import Counter
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -48,20 +50,29 @@ def main() -> None:
     if YOLO.exists():
         shutil.rmtree(YOLO)
 
-    z = zipfile.ZipFile(a.zip)
-    df = pd.read_csv(io.BytesIO(z.read("ExDark/metadata.csv")))
+    src = Path(a.zip)
+    if src.is_dir():  # unzipped copy, e.g. a dataset mounted under /kaggle/input
+        meta = next(src.rglob("metadata.csv"))
+        df = pd.read_csv(meta)
+        images = [str(q) for q in meta.parent.iterdir()
+                  if q.suffix.lower() in (".jpg", ".jpeg", ".png", ".bmp")]
+        read = lambda m: Path(m).read_bytes()
+    else:
+        z = zipfile.ZipFile(src)
+        df = pd.read_csv(io.BytesIO(z.read("ExDark/metadata.csv")))
+        images = [n for n in z.namelist() if n.lower().endswith((".jpg", ".jpeg", ".png", ".bmp"))]
+        read = z.read
     df = df[df["class"].isin(CLASSES)]
     split_of = stratified_split(df)
-    images = [n for n in z.namelist() if n.lower().endswith((".jpg", ".jpeg", ".png", ".bmp"))]
     stats = Counter()
 
     for n, member in enumerate(images):
-        fname = member.split("/")[-1]
+        fname = member.replace("\\", "/").split("/")[-1]
         stem = fname.rsplit(".", 1)[0]
         split = split_of.get(fname, "train")  # images without boxes go to train as background
         rows = df[df.file_name == fname]
 
-        im = Image.open(io.BytesIO(z.read(member)))
+        im = Image.open(io.BytesIO(read(member)))
         raw_w, raw_h = im.size
         orient = im.getexif().get(0x0112, 1)
         ann_w, ann_h = (int(rows.img_w.iloc[0]), int(rows.img_h.iloc[0])) if len(rows) else (raw_w, raw_h)

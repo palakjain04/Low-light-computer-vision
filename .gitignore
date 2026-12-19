@@ -20,3 +20,7 @@ runs/**/weights/epoch*.pt
 
 # editor / assistant settings
 .claude/
+
+# YOLO preview grids are collages of dataset photos; not redistributed
+runs/**/train_batch*.jpg
+runs/**/val_batch*.jpg
