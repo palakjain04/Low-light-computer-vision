@@ -1,9 +1,9 @@
 """Upload kaggle/lowlight_solution.ipynb to Kaggle as a notebook (private by default).
 
-Needs a Kaggle API token in ~/.kaggle/kaggle.json (Kaggle > Settings > API > Create New Token).
+Needs a Kaggle API token: either ~/.kaggle/access_token (newer tokens; pass --user) or ~/.kaggle/kaggle.json.
 Pushing also starts a run of the notebook on Kaggle.
 
-Run: python kaggle/push_notebook.py [--public]
+Run: python kaggle/push_notebook.py --user <kaggle-username> [--public]
 """
 from __future__ import annotations
 
@@ -22,22 +22,26 @@ SLUG = "low-light-detection-fixing-labels"
 COMPETITION = "the-3lc-low-light-detection-challenge"
 
 
-def kaggle_username() -> str:
+def kaggle_username(user: str | None) -> str:
+    """Username from --user, KAGGLE_USERNAME, or a legacy kaggle.json (never the token itself)."""
+    if user:
+        return user
     if os.environ.get("KAGGLE_USERNAME"):
         return os.environ["KAGGLE_USERNAME"]
     cfg = Path.home() / ".kaggle" / "kaggle.json"
-    if not cfg.exists():
-        sys.exit(f"No Kaggle token found at {cfg}. Create one under Kaggle > Settings > API.")
-    return json.loads(cfg.read_text())["username"]  # only the username is read here
+    if cfg.exists():
+        return json.loads(cfg.read_text())["username"]
+    sys.exit("Pass your Kaggle username with --user (the API token goes in ~/.kaggle/access_token).")
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--public", action="store_true", help="publish publicly instead of privately")
+    ap.add_argument("--user", help="your Kaggle username (needed with the newer access_token tokens)")
     a = ap.parse_args()
 
     meta = {
-        "id": f"{kaggle_username()}/{SLUG}",
+        "id": f"{kaggle_username(a.user)}/{SLUG}",
         "title": TITLE,
         "code_file": "lowlight_solution.ipynb",
         "language": "python",
