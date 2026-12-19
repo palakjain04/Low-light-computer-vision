@@ -60,6 +60,8 @@ def main() -> None:
     ap.add_argument("--run", required=True)
     ap.add_argument("--split", default="train", choices=["train", "val", "test"])
     ap.add_argument("--batch", type=int, default=32)
+    ap.add_argument("--conf-missing", type=float, default=0.5, help="min confidence for 'missing' candidates")
+    ap.add_argument("--out-name", default=None, help="analysis subfolder (default: the run name)")
     a = ap.parse_args()
 
     from ultralytics import YOLO as Model
@@ -77,13 +79,13 @@ def main() -> None:
             pred = np.concatenate([b.cls.cpu().numpy()[:, None], b.conf.cpu().numpy()[:, None],
                                    b.xywhn.cpu().numpy()], axis=1) if len(b) else np.zeros((0, 6))
             gt = read_labels(YOLO / "labels" / a.split / f"{f.stem}.txt")
-            rows = analyze_image(a.split, f.stem, gt, pred)
+            rows = analyze_image(a.split, f.stem, gt, pred, conf_missing=a.conf_missing)
             all_rows += rows
             per_image.append(dict(image=f.stem, n_gt=len(gt), n_pred50=int((pred[:, 1] >= .5).sum()),
                                   n_cand=len(rows)))
         print(f"{min(i + a.batch, len(files))}/{len(files)}", flush=True)
 
-    out = ANALYSIS / a.run
+    out = ANALYSIS / (a.out_name or a.run)
     out.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(all_rows).to_json(out / f"candidates_{a.split}.json", orient="records")
     pd.DataFrame(per_image).to_csv(out / f"images_{a.split}.csv", index=False)
