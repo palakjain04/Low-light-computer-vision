@@ -37,6 +37,8 @@ def kaggle_username(user: str | None) -> str:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--public", action="store_true", help="publish publicly instead of privately")
+    ap.add_argument("--competition", action="store_true",
+                    help="link to the competition (requires having accepted its rules on Kaggle)")
     ap.add_argument("--user", help="your Kaggle username (needed with the newer access_token tokens)")
     a = ap.parse_args()
 
@@ -49,7 +51,7 @@ def main() -> None:
         "is_private": not a.public,
         "enable_gpu": True,
         "enable_internet": True,
-        "competition_sources": [COMPETITION],
+        "competition_sources": [COMPETITION] if a.competition else [],
         "dataset_sources": [],
         "kernel_sources": [],
     }
